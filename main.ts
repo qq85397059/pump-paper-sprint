@@ -151,7 +151,7 @@ function windowStats(t: Tape, now: number, window: number): WindowStats | null {
   let lastTradeSlot = -1;
   const byBuyer = new Map<string, number>();
   for (const tr of t.trades) {
-    if (tr.slot < from) continue;
+    if (tr.slot < from || tr.price <= 0) continue;
     if (firstPrice === 0) firstPrice = tr.price;
     lastPrice = tr.price;
     if (tr.price > high) high = tr.price;
