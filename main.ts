@@ -24,13 +24,13 @@ const CURVE_FEE = 0.0125; // protocol 95 bps + creator 30 bps, fallback rates
 
 // ---- entry signal -------------------------------------------------------
 const WINDOW = 75; // slots of tape examined for the entry signal (~30s)
-const MIN_AGE = 250; // slots since CreateEvent before a curve is eligible
+const MIN_AGE = 100; // slots since CreateEvent before a curve is eligible
 const MAX_AGE = 30_000; // ignore stale curves for fresh entries
-const MIN_RESERVE_SOL = 3; // real SOL reserve bounds at entry
-const MAX_RESERVE_SOL = 45;
-const MIN_NET_SOL = 0.6; // net inflow over WINDOW
-const MIN_BUYS = 4;
-const MIN_BUYERS = 4; // distinct buying wallets over WINDOW
+const MIN_RESERVE_SOL = 1.5; // real SOL reserve bounds at entry
+const MAX_RESERVE_SOL = 20;
+const MIN_NET_SOL = 0.4; // net inflow over WINDOW
+const MIN_BUYS = 3;
+const MIN_BUYERS = 3; // distinct buying wallets over WINDOW
 const MIN_BUY_SHARE = 0.65; // buy SOL / (buy + sell SOL) over WINDOW
 const MIN_PRICE_UP = 0.03; // price rise over WINDOW, lower bound
 const MAX_PRICE_UP = 0.6; // ...and upper bound: do not chase a vertical move
@@ -38,23 +38,23 @@ const NEAR_HIGH = 0.92; // price must be at least this share of window high
 const MAX_BUYER_SHARE = 0.55; // largest wallet's share of window buy SOL
 
 // ---- sizing -------------------------------------------------------------
-const FIRST_BUY_SOL = 0.06;
-const ADD_BUY_SOL = 0.06;
-const MAX_STAKE_SOL = 0.3;
+const FIRST_BUY_SOL = 0.03;
+const ADD_BUY_SOL = 0.03;
+const MAX_STAKE_SOL = 0.15;
 const MIN_BUY_SOL = 0.015;
 const ADD_GAP_SLOTS = 12; // minimum slots between adds on one position
 const MAX_MAIN_POSITIONS = 4; // fifth slot stays free for probes / exits
 const MAX_EXPOSURE_SOL = 1.6; // total cost across open main positions
 
 // ---- exits --------------------------------------------------------------
-const STOP_LOSS = 0.82; // exit when close value <= cost * this
-const TRAIL_ARM = 1.18; // trailing stop arms once peak value >= cost * this
-const TRAIL_DROP = 0.88; // exit when value <= peak * this (once armed)
-const HARD_TAKE_PROFIT = 1.65; // exit when value >= cost * this
+const STOP_LOSS = 0.8; // exit when close value <= cost * this
+const TRAIL_ARM = 1.25; // trailing stop arms once peak value >= cost * this
+const TRAIL_DROP = 0.8; // exit when value <= peak * this (once armed)
+const HARD_TAKE_PROFIT = 3.0; // exit when value >= cost * this
 const FADE_WINDOW = 40; // slots
 const FADE_NET_SOL = -0.8; // net outflow worse than this + not in profit => exit
-const SOFT_HOLD_SLOTS = 1800; // after this, exit unless clearly in profit
-const HARD_HOLD_SLOTS = 3200; // after this, exit regardless
+const SOFT_HOLD_SLOTS = 3000; // after this, exit unless clearly in profit
+const HARD_HOLD_SLOTS = 6000; // after this, exit regardless
 const COOLDOWN_SLOTS = 600;
 const MAX_ENTRIES_PER_MINT = 2;
 
